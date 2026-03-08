@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>三八妇女节快乐 | 致生命中的女神</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        /* ========== 全局样式 ========== */
+        :root {
+            --primary-pink: #FFE4EC;
+            --primary-purple: #E8D5FF;
+            --gold: #FFD700;
+            --white: #FFFFFF;
+            --text-dark: #333333;
+            --text-light: #666666;
+            --shadow: 0 4px 20px rgba(255, 105, 135, 0.15);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background: linear-gradient(135deg, var(--primary-pink) 0%, var(--primary-purple) 100%);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Noto Serif SC', serif;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ========== 花瓣粒子背景 ========== */
+        #petals-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* ========== 头部区域 ========== */
+        .hero {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 120px 20px 80px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.5);
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.8rem;
+            color: var(--text-light);
+            letter-spacing: 4px;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+
+        .gold-border {
+            display: inline-block;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--gold), #fff, var(--gold));
+            margin: 30px auto;
+            border-radius: 2px;
+        }
+
+        /* ========== 通用板块样式 ========== */
+        section {
+            position: relative;
+            z-index: 1;
+            padding: 60px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            color: var(--text-dark);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: var(--gold);
+            margin: 15px auto 0;
+        }
+
+        /* ========== 致敬语板块 ========== */
+        .tribute {
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 20px;
+            padding: 50px;
+            margin: 20px auto;
+            max-width: 900px;
+            box-shadow: var(--shadow);
+        }
+
+        .tribute p {
+            font-size: 1.3rem;
+            line-height: 2;
+            text-align: center;
+            color: var(--text-light);
+        }
+
+        .tribute .highlight {
+            color: #d63384;
+            font-weight: 500;
+        }
+
+        /* ========== 角色展示卡片 ========== */
+        .roles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .role-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 16px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .role-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-pink), var(--primary-purple));
+        }
+
+        .role-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 30px rgba(255, 105, 135, 0.25);
+        }
+
+        .role-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .role-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #d63384;
+        }
+
+        .role-card p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+
+        /* ========== 名人名言 ========== */
+        .quotes-section {
+            background: rgba(255, 255, 255, 0.7);
+            padding: 80px 0;
+        }
+
+        .quote-slider {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+            padding: 20px;
+        }
+
+        .quote-track {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .quote-item {
+            min-width: 100%;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .quote-text {
+            font-size: 1.8rem;
+            font-family: 'Noto Serif SC', serif;
+            color: var(--text-dark);
+            line-height: 1.8;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .quote-author {
+            font-size: 1.2rem;
+            color: #d63384;
+            font-weight: 500;
+        }
+
+        .quote-nav {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .quote-nav button {
+            width: 50px;
+            height: 50px;
+            border: none;
+            background: var(--white);
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            color: var(--text-dark);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: var(--transition);
+        }
+
+        .quote-nav button:hover {
+            background: var(--primary-pink);
+            color: #d63384;
+        }
+
+        /* ========== 互动祝福墙 ========== */
+        .blessing-wall {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 80px 0;
+        }
+
+        .blessing-form {
+            max-width: 600px;
+            margin: 0 auto 50px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .blessing-form input,
+        .blessing-form textarea {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid var(--primary-pink);
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .blessing-form input:focus,
+        .blessing-form textarea:focus {
+            outline: none;
+            border-color: #d63384;
+            box-shadow: 0 0 0 4px rgba(214, 51, 132, 0.1);
+        }
+
+        .blessing-form textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .blessing-form button {
+            align-self: center;
+            padding: 15px 50px;
+            background: linear-gradient(135deg, #ff6b81, #d63384);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(214, 51, 132, 0.3);
+        }
+
+        .blessing-form button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(214, 51, 132, 0.4);
+        }
+
+        .blessing-list {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            gap: 20px;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        }
+
+        .blessing-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+            border-left: 4px solid var(--gold);
+            animation: slideIn 0.5s ease-out;
+        }
+
+        .blessing-card .author {
+            font-weight: 500;
+            color: #d63384;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .blessing-card .content {
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+
+        .blessing-card .time {
+            margin-top: 12px;
+            font-size: 0.85rem;
+            color: #999;
+            text-align: right;
+        }
+
+        /* ========== 底部 ========== */
+        footer {
+            text-align: center;
+            padding: 60px 20px 40px;
+            color: var(--text-light);
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .social-links a {
+            color: #d63384;
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            color: var(--gold);
+        }
+
+        .music-control {
+            margin-top: 30px;
+        }
+
+        .music-control button {
+            padding: 12px 30px;
+            background: white;
+            border: 2px solid var(--primary-pink);
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            color: var(--text-dark);
+            transition: var(--transition);
+        }
+
+        .music-control button:hover {
+            background: var(--primary-pink);
+        }
+
+        .copyright {
+            margin-top: 40px;
+            font-size: 0.9rem;
+            color: #999;
+        }
+
+        /* ========== 动画 ========== */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* ========== 响应式 ========== */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.3rem;
+                letter-spacing: 2px;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .tribute {
+                padding: 30px 20px;
+            }
+
+            .tribute p {
+                font-size: 1.1rem;
+            }
+
+            .quote-text {
+                font-size: 1.4rem;
+            }
+
+            .role-card {
+                padding: 30px 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .blessing-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 花瓣粒子背景 -->
+    <canvas id="petals-canvas"></canvas>
+
+    <!-- 头部区域 -->
+    <section class="hero">
+        <div class="container">
+            <h1>致敬，女神</h1>
+            <div class="gold-border"></div>
+            <p>三八妇女节快乐</p>
+        </div>
+    </section>
+
+    <!-- 致敬语板块 -->
+    <section class="tribute">
+        <div class="container">
+            <p>
+                今天是属于每一位女性的节日。<br>
+                感谢生命中的<span class="highlight">母亲</span>、<span class="highlight">妻子</span>、<span class="highlight">女儿</span>、<span class="highlight">朋友</span>，<br>
+                以及所有在各自岗位上闪耀的<span class="highlight">她们</span>。<br>
+                愿每一个女神都能被世界温柔以待，<br>
+                活出自己最美的模样。
+            </p>
+        </div>
+    </section>
+
+    <!-- 角色展示区 -->
+    <section id="roles">
+        <div class="container">
+            <h2 class="section-title">她们的身影</h2>
+            <div class="roles-grid">
+                <div class="role-card">
+                    <div class="role-icon">🌸</div>
+                    <h3>母亲</h3>
+                    <p>"谢谢你，教会我爱与坚强。你用柔弱的肩膀，撑起了整个家的温暖。"</p>
+                </div>
+                <div class="role-card">
+                    <div class="role-icon">💕</div>
+                    <h3>妻子</h3>
+                    <p>"与你相伴，是我最大的幸福。感谢你一路的陪伴与支持，让生活充满色彩。"</p>
+                </div>
+                <div class="role-card">
+                    <div class="role-icon">⭐</div>
+                    <h3>女儿</h3>
+                    <p>"你是我们的骄傲与希望。看着你一天天成长，是最幸福的事。"</p>
+                </div>
+                <div class="role-card">
+                    <div class="role-icon">🌺</div>
+                    <h3>朋友</h3>
+                    <p>"姐妹情深，一路同行。谢谢你总是陪在我身边，分享喜怒哀乐。"</p>
+                </div>
+                <div class="role-card">
+                    <div class="role-icon">👩‍💼</div>
+                    <h3>职场女性</h3>
+                    <p>"你的专业与魅力，令人钦佩。在工作中闪闪发光的你，是最美的风景。"</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 名人名言板块 -->
+    <section class="quotes-section">
+        <div class="container">
+            <h2 class="section-title">她们说</h2>
+            <div class="quote-slider">
+                <div class="quote-track" id="quoteTrack">
+                    <div class="quote-item">
+                        <p class="quote-text">"生活中没有什么可怕的东西，只有需要理解的东西。"</p>
+                        <p class="quote-author">— 居里夫人</p>
+                    </div>
+                    <div class="quote-item">
+                        <p class="quote-text">"人生的意义不在于拿一手好牌，而在于打好一手坏牌。"</p>
+                        <p class="quote-author">— 董明珠</p>
+                    </div>
+                    <div class="quote-item">
+                        <p class="quote-text">"科学是关于未来的，女性同样可以成为科学的先驱。"</p>
+                        <p class="quote-author">— 屠呦呦</p>
+                    </div>
+                    <div class="quote-item">
+                        <p class="quote-text">"成功的花，人们只惊羡她现时的明艳！然而当初她的芽儿，浸透了奋斗的泪泉，洒遍了牺牲的血雨。"</p>
+                        <p class="quote-author">— 冰心</p>
+                    </div>
+                    <div class="quote-item">
+                        <p class="quote-text">" feminity is not about being beautiful, it's about being strong and independent."</p>
+                        <p class="quote-author">— Audrey Hepburn</p>
+                    </div>
+                </div>
+                <div class="quote-nav">
+                    <button id="prevQuote">‹</button>
+                    <button id="nextQuote">›</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 互动祝福墙 -->
+    <section class="blessing-wall">
+        <div class="container">
+            <h2 class="section-title">留下你的祝福</h2>
+            <div class="blessing-form">
+                <input type="text" id="authorName" placeholder="你的名字（可选）" maxlength="50">
+                <textarea id="blessingText" placeholder="写下你对女神们的祝福..." maxlength="500"></textarea>
+                <button id="submitBlessing">发送祝福</button>
+            </div>
+            <div class="blessing-list" id="blessingList">
+                <!-- 预置几条祝福 -->
+                <div class="blessing-card">
+                    <div class="author">匿名</div>
+                    <div class="content">祝所有女神们节日快乐！愿你们永远美丽、自信、坚强！</div>
+                    <div class="time">2026-03-08</div>
+                </div>
+                <div class="blessing-card">
+                    <div class="author">小明</div>
+                    <div class="content">妈妈，谢谢你一直以来的付出，我爱你！祝你节日快乐，身体健康！</div>
+                    <div class="time">2026-03-08</div>
+                </div>
+                <div class="blessing-card">
+                    <div class="author">小李</div>
+                    <div class="content">每一位努力生活的女性都值得被尊重和爱护！女神节快乐！</div>
+                    <div class="time">2026-03-08</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 底部 -->
+    <footer>
+        <div class="footer-content">
+            <p>致敬每一位不平凡的她</p>
+            <div class="social-links">
+                <a href="#" onclick="return false;">微博</a>
+                <a href="#" onclick="return false;">微信</a>
+                <a href="#" onclick="return false;">朋友圈</a>
+                <a href="#" onclick="return false;">分享</a>
+            </div>
+            <div class="music-control">
+                <button id="musicToggle">🎵 播放音乐</button>
+            </div>
+            <p class="copyright">© 2026 致生命中的女神 | 用心制作<br>文档策划：飞书文档 | 网页代码：AI助手</p>
+        </div>
+    </footer>
+
+    <!-- 背景音乐（这里使用一个免费的在线音乐链接，用户可以替换） -->
+    <audio id="bgMusic" loop>
+        <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8a73467.mp3?filename=romantic-piano-122112.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // ========== 花瓣粒子背景 ==========
+        const canvas = document.getElementById('petals-canvas');
+        const ctx = canvas.getContext('2d');
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        // 花瓣类
+        class Petal {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height - canvas.height;
+                this.size = Math.random() * 8 + 4;
+                this.speedY = Math.random() * 1 + 0.5;
+                this.speedX = Math.random() * 1 - 0.5;
+                this.rotation = Math.random() * Math.PI * 2;
+                this.rotationSpeed = (Math.random() - 0.5) * 0.05;
+                this.color = `rgba(255, ${Math.random() * 50 + 180}, ${Math.random() * 100 + 180}, ${Math.random() * 0.4 + 0.3})`;
+            }
+
+            update() {
+                this.y += this.speedY;
+                this.x += this.speedX + Math.sin(this.y * 0.01) * 0.5;
+                this.rotation += this.rotationSpeed;
+
+                if (this.y > canvas.height) {
+                    this.y = -20;
+                    this.x = Math.random() * canvas.width;
+                }
+            }
+
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.rotation);
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.ellipse(0, 0, this.size, this.size / 2, 0, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        const petals = Array.from({ length: 60 }, () => new Petal());
+
+        function animatePetals() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            petals.forEach(petal => {
+                petal.update();
+                petal.draw();
+            });
+            requestAnimationFrame(animatePetals);
+        }
+
+        animatePetals();
+
+        // 窗口大小变化时重置画布
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        // ========== 名言轮播 ==========
+        const quoteTrack = document.getElementById('quoteTrack');
+        const prevBtn = document.getElementById('prevQuote');
+        const nextBtn = document.getElementById('nextQuote');
+        const quotes = quoteTrack.children;
+        let currentQuote = 0;
+
+        function updateQuoteSlider() {
+            quoteTrack.style.transform = `translateX(-${currentQuote * 100}%)`;
+        }
+
+        prevBtn.addEventListener('click', () => {
+            currentQuote = (currentQuote > 0) ? currentQuote - 1 : quotes.length - 1;
+            updateQuoteSlider();
+        });
+
+        nextBtn.addEventListener('click', () => {
+            currentQuote = (currentQuote < quotes.length - 1) ? currentQuote + 1 : 0;
+            updateQuoteSlider();
+        });
+
+        // 自动轮播
+        setInterval(() => {
+            currentQuote = (currentQuote < quotes.length - 1) ? currentQuote + 1 : 0;
+            updateQuoteSlider();
+        }, 8000);
+
+        // ========== 祝福墙功能 ==========
+        const authorInput = document.getElementById('authorName');
+        const textInput = document.getElementById('blessingText');
+        const submitBtn = document.getElementById('submitBlessing');
+        const blessingList = document.getElementById('blessingList');
+
+        // 从 localStorage 加载已有的祝福
+        function loadBlessings() {
+            const saved = localStorage.getItem('blessings');
+            if (saved) {
+                try {
+                    const blessings = JSON.parse(saved);
+                    blessings.forEach(b => addBlessingCard(b.author, b.content, b.time, false));
+                } catch (e) {
+                    console.error('加载祝福失败:', e);
+                }
+            }
+        }
+
+        function addBlessingCard(author, content, time, save = true) {
+            const card = document.createElement('div');
+            card.className = 'blessing-card';
+            card.innerHTML = `
+                <div class="author">${author || '匿名'}</div>
+                <div class="content">${content.replace(/</g, '&lt;')}</div>
+                <div class="time">${time}</div>
+            `;
+            blessingList.insertBefore(card, blessingList.firstChild);
+
+            if (save) {
+                const blessings = JSON.parse(localStorage.getItem('blessings') || '[]');
+                blessings.unshift({ author, content, time });
+                localStorage.setItem('blessings', JSON.stringify(blessings.slice(0, 100))); // 只保留最近100条
+            }
+        }
+
+        submitBtn.addEventListener('click', () => {
+            const author = authorInput.value.trim();
+            const content = textInput.value.trim();
+
+            if (!content) {
+                alert('请写下祝福内容');
+                return;
+            }
+
+            const now = new Date();
+            const timeStr = now.getFullYear() + '-' +
+                String(now.getMonth() + 1).padStart(2, '0') + '-' +
+                String(now.getDate()).padStart(2, '0') + ' ' +
+                String(now.getHours()).padStart(2, '0') + ':' +
+                String(now.getMinutes()).padStart(2, '0');
+
+            addBlessingCard(author, content, timeStr);
+
+            authorInput.value = '';
+            textInput.value = '';
+        });
+
+        loadBlessings();
+
+        // ========== 背景音乐控制 ==========
+        const musicToggle = document.getElementById('musicToggle');
+        const bgMusic = document.getElementById('bgMusic');
+        let isPlaying = false;
+
+        musicToggle.addEventListener('click', () => {
+            if (isPlaying) {
+                bgMusic.pause();
+                musicToggle.textContent = '🎵 播放音乐';
+            } else {
+                bgMusic.play().catch(e => {
+                    console.log('音乐自动播放被浏览器阻止，需要用户交互');
+                    alert('请先与页面交互，然后点击播放按钮');
+                });
+                musicToggle.textContent = '⏸ 暂停音乐';
+            }
+            isPlaying = !isPlaying;
+        });
+
+        // 首次交互后自动播放（部分浏览器支持）
+        document.addEventListener('click', () => {
+            if (!isPlaying) {
+                bgMusic.play().catch(() => {});
+            }
+        }, { once: true });
+    </script>
+</body>
+</html>
